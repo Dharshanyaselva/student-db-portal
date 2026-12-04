@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Database System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">🎓 StudentDB Portal</h1>
+            <span id="studentCount" class="bg-indigo-500 text-xs font-semibold px-3 py-1 rounded-full">0 Students</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column: Add Student Form -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 h-fit">
+            <h2 class="text-lg font-semibold mb-4 text-slate-700">Register New Student</h2>
+            <form id="studentForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-600">Roll Number</label>
+                    <input type="text" id="roll_no" required placeholder="e.g., AI202601"
+                        class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600">Full Name</label>
+                    <input type="text" id="full_name" required placeholder="e.g., Aarav Sharma"
+                        class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600">Email Address</label>
+                    <input type="email" id="email" required placeholder="aarav@college.edu"
+                        class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600">Department</label>
+                        <select id="department" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="AI & DS">AI & DS</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="MECH">MECH</option>
+                            <option value="IT">IT</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600">CGPA (0-10)</label>
+                        <input type="number" step="0.01" min="0" max="10" id="gpa" required placeholder="8.75"
+                            class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition duration-150 shadow-sm">
+                    + Add Student Record
+                </button>
+                <p id="statusMsg" class="text-sm text-center hidden"></p>
+            </form>
+        </section>
+
+        <!-- Right Column: Student Directory Table -->
+        <section class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                <h2 class="text-lg font-semibold text-slate-700">Student Records</h2>
+                <input type="text" id="searchInput" placeholder="Search by name, roll no, or dept..."
+                    class="w-full sm:w-64 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                            <th class="py-3 px-4">Roll No</th>
+                            <th class="py-3 px-4">Name</th>
+                            <th class="py-3 px-4">Dept</th>
+                            <th class="py-3 px-4">CGPA</th>
+                            <th class="py-3 px-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Dynamic rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

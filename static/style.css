@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #f8fafc; color: #1e293b; }
+nav { background: #4f46e5; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+nav h1 { font-size: 1.25rem; }
+#studentCount { background: #6366f1; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+@media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+section { background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #334155; }
+form div { margin-bottom: 0.9rem; }
+label { display: block; font-size: 0.85rem; font-weight: 500; color: #475569; margin-bottom: 0.3rem; }
+input, select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
+input:focus, select:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+button[type="submit"] { width: 100%; background: #4f46e5; color: #fff; border: none; padding: 0.7rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; }
+button[type="submit"]:hover { background: #4338ca; }
+.flex-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+#searchInput { max-width: 250px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+th { background: #f1f5f9; color: #64748b; font-size: 0.75rem; text-transform: uppercase; padding: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+td { padding: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+tr:hover { background: #f8fafc; }
+.delete-btn { color: #ef4444; background: none; border: none; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
+#statusMsg { margin-top: 0.75rem; font-size: 0.85rem; text-align: center; }

@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    roll_no TEXT UNIQUE NOT NULL,
+    full_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    department TEXT NOT NULL,
+    gpa REAL CHECK(gpa >= 0.0 AND gpa <= 10.0),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
